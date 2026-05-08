@@ -1,10 +1,21 @@
 const express = require('express');
+const mysql = require('mysql2/promise');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware para leer datos de formularios
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+
+// Configuración de la base de datos
+const dbConfig = {
+    host: 'localhost',
+    user: 'u708484156_bodas_user',
+    password: 'Happyl@nd1998',
+    database: 'u708484156_bodas_db',
+    waitForConnections: true,
+    connectionLimit: 10
+};
 
 // Simulación de "base de datos" en memoria (para pruebas)
 let invitados = [
